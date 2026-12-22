@@ -1,0 +1,35 @@
+# Venza Yapı — Hostinger (LiteSpeed/Apache)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_alias.c>
+  RedirectMatch 404 (?i)/\.(?!well-known(?:/|$))
+</IfModule>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType image/svg+xml .svg
+AddType text/javascript .js
+AddDefaultCharset utf-8
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), display-capture=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://web.whatsapp.com; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'"
+  <FilesMatch "(?i)\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(woff2|webp|png|jpg|ico|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<FilesMatch "(?i)(^\.(?!well-known(?:$|/))|(~|\.(zip|tar|gz|tgz|bz2|xz|7z|rar|bak|old|orig|save|swp|tmp|sql|sqlite|db|log|map|md|mjs|cjs|ts|jsx|tsx|py|php|phtml|phar|sh|bat|cmd|ps1|env|ini|conf|cfg|toml|lock|ya?ml))$)">
+  Require all denied
+</FilesMatch>
