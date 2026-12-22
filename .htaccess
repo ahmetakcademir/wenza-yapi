@@ -4,6 +4,17 @@ ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_alias.c>
   RedirectMatch 404 (?i)/\.(?!well-known(?:/|$))
+  # Eski WordPress sitesinin adresi (diğerleri aynı kaldı)
+  RedirectMatch 301 ^/hakkinda/?$ /hakkimizda/
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # www'li adres ve /index.html tek adrese toplanır
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/([^/?\s][^?\s]*/)?index\.html[?\s] [NC]
+  RewriteRule ^ /%1 [R=301,L]
 </IfModule>
 AddType font/woff2 .woff2
 AddType image/webp .webp

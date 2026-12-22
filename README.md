@@ -12,6 +12,12 @@ kodu gerekmez. Deponun kökü, hostingdeki `public_html` klasörünün içeriği
 - Hostinger: hPanel → Gelişmiş → GIT → "GitHub ile devam edin" → depoyu ve `main` dalını seçin,
   kaynak klasör `./`, hedef `public_html`. Sonraki her güncelleme kendiliğinden yayınlanır.
 - İlk bağlamadan önce `public_html` klasörünü yedekleyin: depoda olmayan dosyalar silinebilir.
+- venzayapi.com'da şu an eski WordPress sitesi yayında. Geçmeden önce dosyalarını ve veritabanını yedekleyin.
+- DNS'te e-posta (MX, SPF, DMARC) ve `google-site-verification` kayıtlarını silmeyin; yoksa
+  bilgi@venzayapi.com çalışmaz ve Search Console erişimi kaybolur.
+- Hosting panelinde "Force HTTPS" açık olsun. `www`, `/index.html` ve eski `/hakkinda/` adresi
+  `.htaccess` ile yeni adrese yönlenir; yayından sonra bu üçünü tarayıcıda deneyin.
+- Yayından sonra Google Search Console'da `https://venzayapi.com/sitemap.xml` haritasını gönderin.
 - Sunucu Apache veya LiteSpeed olmalı: güvenlik başlıkları (CSP, HSTS vb.), 404 sayfası, önbellek
   süreleri ve `.git`, `.md` gibi dosyalara erişim engeli `.htaccess` içindedir.
 - Site HTTPS ister (HSTS `includeSubDomains` ile açık). Alt alan adlarında da SSL olmalı.
