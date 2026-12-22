@@ -7,8 +7,8 @@ kodu gerekmez. Deponun kökü, hostingdeki `public_html` klasörünün içeriği
 
 ## Yayın
 
-- Bu depo size davetle açıldıysa önce GitHub'da **Fork** ile kendi hesabınıza kopyalayın (kopya da
-  gizli kalır). Hosting uygulamasını yalnız deponun sahibi kurabildiği için bağlantı kendi kopyanızla yapılır.
+- Hostinger listesinde bu depo görünmezse GitHub'da **Fork** ile kendi hesabınıza kopyalayıp
+  kopyayı bağlayın: Hostinger uygulamasını bir hesaba yalnız o hesabın sahibi kurabilir.
 - Hostinger: hPanel → Gelişmiş → GIT → "GitHub ile devam edin" → depoyu ve `main` dalını seçin,
   kaynak klasör `./`, hedef `public_html`. Sonraki her güncelleme kendiliğinden yayınlanır.
 - İlk bağlamadan önce `public_html` klasörünü yedekleyin: depoda olmayan dosyalar silinebilir.
