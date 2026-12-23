@@ -6,6 +6,12 @@ Options -Indexes
   RedirectMatch 404 (?i)/\.(?!well-known(?:/|$))
   # Eski WordPress sitesinin adresi (diğerleri aynı kaldı)
   RedirectMatch 301 ^/hakkinda/?$ /hakkimizda/
+  # 23.12.2026: yapı market sayfaları yeni adresinde
+  RedirectMatch 301 ^/koleksiyonlar/(yerden-isitma|dogalgaz-tesisati)/?$ /hizmetler/$1/
+  RedirectMatch 301 ^/koleksiyonlar/kapi/?$ /yapi-market/
+  RedirectMatch 301 ^/en/collections/doors/?$ /en/collections/
+  RedirectMatch 301 ^/koleksiyonlar/?$ /yapi-market/
+  RedirectMatch 301 ^/koleksiyonlar/(.+)$ /yapi-market/$1
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
