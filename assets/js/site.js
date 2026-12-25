@@ -4,6 +4,8 @@
   const d = document, h = d.documentElement, IO = 'IntersectionObserver' in window;
   const mqAz = matchMedia('(prefers-reduced-motion: reduce)'), az = () => mqAz.matches;
   const klavye = (el) => { try { return el.matches(':focus-visible'); } catch (_) { return true; } };
+  // Siteye başka sayfadan giren, sonra ana sayfaya geçince açılış ekranını görmesin (giris.js).
+  try { sessionStorage.setItem('giris', '1'); } catch (_) { /* depolama kapalı */ }
   const kodla = (s) => encodeURIComponent(new URLSearchParams([['', s]]).get(''));
 
   /* ——— Telefon menüsü: tam ekran iki aşamalı hizmet listesi ——— */
@@ -176,7 +178,7 @@
 
     function otoKur(bekle = SURE) {
       clearTimeout(otoTimer);
-      if (az() || durdu || uzerinde || odakta || !gorunur || d.hidden || h.classList.contains('menu-acik')) return;
+      if (az() || durdu || uzerinde || odakta || !gorunur || d.hidden || h.classList.contains('menu-acik') || h.classList.contains('giris-acik')) return;
       otoTimer = setTimeout(() => goster(i + 1, true), bekle);
     }
 
@@ -225,6 +227,7 @@
       otoKur(oto ? SURE : ELLE_SONRA);
     }
 
+    addEventListener('giris-bitti', () => otoKur());
     baglantilar();
     if (!az()) bosta = setTimeout(() => hazirla(1), 600);
     v.querySelector('.prev')?.addEventListener('click', () => goster(i - 1));
