@@ -14,19 +14,21 @@
     if (!h.classList.contains('giris-acik')) return;
     clearTimeout(emniyet);
     olaylar.forEach((o) => removeEventListener(o, gec));
-    h.classList.remove('giris-acik', 'giris-gec', 'giris-foto');
+    h.classList.remove('giris-acik', 'giris-gec', 'giris-foto', 'giris-basla');
     dispatchEvent(new Event('giris-bitti'));
   };
   const gec = () => { h.classList.add('giris-gec'); setTimeout(bitir, 220); };
-  const emniyet = setTimeout(bitir, 6000);
+  const emniyet = setTimeout(bitir, 9500);
   olaylar.forEach((o) => addEventListener(o, gec, { passive: true }));
   addEventListener('animationend', (e) => { if (e.animationName === 'giris-alt-cik') bitir(); });
 
-  // Fotoğraflar inince düz rengin üstünde yumuşakça belirir.
+  // Fotoğraflar inince başlar; bağlantı yavaşsa 1,2 sn sonra düz renkle başlar, fotoğraf sonradan belirir.
   const ek = matchMedia('(max-width: 699px)').matches ? '-tel' : '';
+  const basla = () => h.classList.add('giris-basla');
+  setTimeout(basla, 1200);
   Promise.all(['tesisat', 'market'].map((ad) => {
     const i = new Image();
-    i.src = `/assets/img/giris-${ad}${ek}.webp`;
+    i.src = `/assets/img/giris-${ad}${ek}.webp?v=2`;
     return i.decode();
-  })).then(() => h.classList.add('giris-foto'), () => {});
+  })).then(() => h.classList.add('giris-foto'), () => {}).then(basla);
 })();
