@@ -4,7 +4,8 @@ ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_alias.c>
   RedirectMatch 404 (?i)/\.(?!well-known(?:/|$))
-  # Eski WordPress sitesinin adresi (diğerleri aynı kaldı)
+  # Eski WordPress sayfası ve site haritası girişleri
+  RedirectMatch 301 ^/(?:wp-sitemap|sitemap_index)\.xml$ /sitemap.xml
   RedirectMatch 301 ^/hakkinda/?$ /hakkimizda/
   # 23.12.2026: yapı market sayfaları yeni adresinde
   RedirectMatch 301 ^/koleksiyonlar/(yerden-isitma|dogalgaz-tesisati)/?$ /hizmetler/$1/

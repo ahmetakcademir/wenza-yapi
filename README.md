@@ -7,28 +7,33 @@ kodu gerekmez. Deponun kökü, hostingdeki `public_html` klasörünün içeriği
 
 ## Yayın
 
-- Hostinger listesinde bu depo görünmezse GitHub'da **Fork** ile kendi hesabınıza kopyalayıp
-  kopyayı bağlayın: Hostinger uygulamasını bir hesaba yalnız o hesabın sahibi kurabilir.
-- Hostinger: hPanel → Gelişmiş → GIT → "GitHub ile devam edin" → depoyu ve `main` dalını seçin,
-  kaynak klasör `./`, hedef `public_html`. Sonraki her güncelleme kendiliğinden yayınlanır.
-- İlk bağlamadan önce `public_html` klasörünü yedekleyin: depoda olmayan dosyalar silinebilir.
-- venzayapi.com'da şu an eski WordPress sitesi yayında. Geçmeden önce dosyalarını ve veritabanını yedekleyin.
+- Hostinger'da hangi deponun ve dalın bağlı olduğunu kontrol edin. Kaynak `./`, hedef
+  `public_html` olmalı. İlk bağlantıdan önce hedef klasörü yedekleyin.
+- Ana depo [ahmetakcademir/wenza-yapi](https://github.com/ahmetakcademir/wenza-yapi), dal `main`.
+  Hostinger bir fork'a bağlıysa ana depoya gönderilen değişiklikler fork'a kendiliğinden geçmez.
+  Yayın onayı alındığında fork sahibinin GitHub'da **Sync fork → Update branch** ile güncellemesi
+  gerekir. Çakışma varsa yerel değişiklikleri koruyarak birleştirin. Otomatik yayın kapalıysa
+  Hostinger'da bağlı dalı ayrıca dağıtın.
 - DNS'te e-posta (MX, SPF, DMARC) ve `google-site-verification` kayıtlarını silmeyin; yoksa
   bilgi@venzayapi.com çalışmaz ve Search Console erişimi kaybolur.
 - Hosting panelinde "Force HTTPS" açık olsun. `www`, `/index.html` ve eski `/hakkinda/` adresi
   `.htaccess` ile yeni adrese yönlenir; yayından sonra bu üçünü tarayıcıda deneyin.
-- Yayından sonra Google Search Console'da `https://venzayapi.com/sitemap.xml` haritasını gönderin.
+- Yayından sonra önbelleği temizleyin. `/yapi-market/`, `/hizmetler/yerden-isitma/` ve
+  `/hizmetler/dogalgaz-tesisati/` adresleri 200, bunların eski `/koleksiyonlar/` adresleri
+  yeni hedeflere 301 dönmeli. `/wp-sitemap.xml` ve `/sitemap_index.xml` güncel haritaya yönlenmeli.
+- Canlı `sitemap.xml` ile bu dalın sürümünü karşılaştırın. Haritada eski `/koleksiyonlar/`
+  yolları varsa önce yayını kontrol edin. Sonra yetkili Google Search Console hesabında
+  `https://venzayapi.com/sitemap.xml` haritasını gönderin ve URL Denetimi ile yeni adreslere bakın.
 - Sunucu Apache veya LiteSpeed olmalı: güvenlik başlıkları (CSP, HSTS vb.), 404 sayfası, önbellek
   süreleri ve `.git`, `.md` gibi dosyalara erişim engeli `.htaccess` içindedir.
 - Site HTTPS ister (HSTS `includeSubDomains` ile açık). Alt alan adlarında da SSL olmalı.
 - Bağlantılar, site haritası ve paylaşım görseli `https://venzayapi.com` adresine göre yazılmıştır.
   Site Google'a açıktır (`robots.txt` ve `sitemap.xml` hazır).
-- Yayından sonra CDN/önbellek varsa temizlenmeli.
 
 ## Dosyalar
 
 - `index.html` ve klasörler: Türkçe sayfalar; `en/`: İngilizce sayfalar; `404.html`: bulunamadı sayfası
-- `assets/css/site.css`, `assets/js/site.js`: tek stil ve tek betik dosyası (dış bağımlılık yok)
+- `assets/css/site.css`, `assets/js/site.js` ve ana sayfaya özel `assets/js/giris.js`
 - `assets/img/`: her fotoğrafın farklı ekran boyutları için webp sürümleri
 - `assets/fonts/`: Archivo yazı tipi ve lisansı (OFL; lisans dosyası silinmemeli)
 - `sitemap.xml`, `robots.txt`, `llms.txt`: arama motorları ve yapay zekâ araçları için

@@ -8,6 +8,14 @@
   try { sessionStorage.setItem('giris', '1'); } catch (_) { /* depolama kapalı */ }
   const kodla = (s) => encodeURIComponent(new URLSearchParams([['', s]]).get(''));
 
+  // Masaüstünde sabit WhatsApp düğmesi, aynı işi yapan keşif satırını örtmesin.
+  const cagri = d.querySelector('.cagri-dugmeler'), hizli = d.querySelector('.quick');
+  if (IO && cagri && hizli) {
+    new IntersectionObserver(([satir]) => {
+      hizli.classList.toggle('cagri-gorunur', satir.isIntersecting);
+    }).observe(cagri);
+  }
+
   /* ——— Telefon menüsü: tam ekran iki aşamalı hizmet listesi ——— */
   const menuDug = d.querySelector('.menu-ac');
   const menu = d.getElementById('menu');
