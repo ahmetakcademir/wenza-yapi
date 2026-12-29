@@ -1,0 +1,34 @@
+name: Venza yayın kopyasını eşitle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+
+permissions: {}
+concurrency: venza-yayin
+
+jobs:
+  sync:
+    # Sadece yayın kopyasının sahibi etkinleştirdiğinde çalışır.
+    if: >-
+      github.repository_id == '1508236031' &&
+      github.repository == 'YoldashDesign/wenza-yapi' &&
+      github.ref == 'refs/heads/main' &&
+      vars.VENZA_SYNC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Ana depoda yeni sürüm varsa güncelle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          status=$(gh api "$repo/compare/main...ahmetakcademir:main" --jq .status)
+          case "$status" in
+            identical) echo "Güncel." ;;
+            ahead) gh api --method POST "$repo/merge-upstream" -f branch=main --jq .message ;;
+            *) echo "::error::Yayın kopyasında ayrı değişiklikler var. Elle kontrol edin."; exit 1 ;;
+          esac

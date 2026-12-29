@@ -11,9 +11,9 @@ kodu gerekmez. Deponun kökü, hostingdeki `public_html` klasörünün içeriği
   `public_html` olmalı. İlk bağlantıdan önce hedef klasörü yedekleyin.
 - Ana depo [ahmetakcademir/wenza-yapi](https://github.com/ahmetakcademir/wenza-yapi), dal `main`.
   Hostinger bir fork'a bağlıysa ana depoya gönderilen değişiklikler fork'a kendiliğinden geçmez.
-  Yayın onayı alındığında fork sahibinin GitHub'da **Sync fork → Update branch** ile güncellemesi
-  gerekir. Çakışma varsa yerel değişiklikleri koruyarak birleştirin. Otomatik yayın kapalıysa
-  Hostinger'da bağlı dalı ayrıca dağıtın.
+  İlk eşitlemede fork sahibi **Sync fork → Update branch** ile günceller. Çakışma varsa
+  yerel değişiklikleri koruyarak birleştirin. Otomatik yayın kapalıysa Hostinger'da bağlı
+  dalı ayrıca dağıtın.
 - DNS'te e-posta (MX, SPF, DMARC) ve `google-site-verification` kayıtlarını silmeyin; yoksa
   bilgi@venzayapi.com çalışmaz ve Search Console erişimi kaybolur.
 - Hosting panelinde "Force HTTPS" açık olsun. `www`, `/index.html` ve eski `/hakkinda/` adresi
@@ -29,6 +29,28 @@ kodu gerekmez. Deponun kökü, hostingdeki `public_html` klasörünün içeriği
 - Site HTTPS ister (HSTS `includeSubDomains` ile açık). Alt alan adlarında da SSL olmalı.
 - Bağlantılar, site haritası ve paylaşım görseli `https://venzayapi.com` adresine göre yazılmıştır.
   Site Google'a açıktır (`robots.txt` ve `sitemap.xml` hazır).
+
+## Tek seferlik otomatik yayın ayarı
+
+Hostinger doğrudan ana depoyu listeleyebiliyorsa `main` dalını seçip **Auto-deployment**
+özelliğini açın. Bu durumda kopyayı eşitlemeye gerek kalmaz.
+
+Hostinger **YoldashDesign/wenza-yapi** kopyasına bağlı kalacaksa aşağıdaki seçenek,
+bundan sonraki ana depo güncellemelerini üç saatte bir kontrol eder. Bu özellik başlangıçta
+kapalıdır. Otomatik yayın onayı varsa kopyanın sahibi şu adımları uygulayabilir.
+
+1. Kopyayı bir kez güncelledikten sonra [Actions](https://github.com/YoldashDesign/wenza-yapi/actions)
+   sekmesinde iş akışlarını etkinleştirin.
+2. [Settings → Secrets and variables → Actions → Variables](https://github.com/YoldashDesign/wenza-yapi/settings/variables/actions)
+   altında **New repository variable** ile `VENZA_SYNC` adında, `true` değerinde değişken ekleyin.
+   Parola veya kişisel erişim anahtarı gerekmez.
+3. **Actions → Venza yayın kopyasını eşitle → Run workflow** ile `main` dalında deneyin.
+   Kopyada bağımsız değişiklik varsa işlem durur. Üzerine zorla yazmaz.
+4. Hostinger'da **Advanced → Git → Auto-deployment** açık olmalı. İlk değişiklikte
+   **All deployments** altında sürümü ve canlı sayfaları doğrulayın. Gerekirse **Redeploy**
+   kullanın. Zamanlanmış görev GitHub'da devre dışı kalırsa Actions'tan yeniden açın.
+
+Otomatik eşitlemeyi durdurmak için `VENZA_SYNC` değişkenini silin.
 
 ## Dosyalar
 

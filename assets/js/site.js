@@ -8,12 +8,18 @@
   try { sessionStorage.setItem('giris', '1'); } catch (_) { /* depolama kapalı */ }
   const kodla = (s) => encodeURIComponent(new URLSearchParams([['', s]]).get(''));
 
-  // Masaüstünde sabit WhatsApp düğmesi, aynı işi yapan keşif satırını örtmesin.
-  const cagri = d.querySelector('.cagri-dugmeler'), hizli = d.querySelector('.quick');
-  if (IO && cagri && hizli) {
-    new IntersectionObserver(([satir]) => {
-      hizli.classList.toggle('cagri-gorunur', satir.isIntersecting);
-    }).observe(cagri);
+  // Masaüstü kısayolu, sayfadaki iletişim seçeneklerini ve formu örtmesin.
+  const hizli = d.querySelector('.quick');
+  if (IO && hizli) {
+    const gorunen = new Set();
+    const izle = new IntersectionObserver((satirlar) => {
+      for (const { target, isIntersecting } of satirlar) {
+        if (isIntersecting) gorunen.add(target);
+        else gorunen.delete(target);
+      }
+      hizli.classList.toggle('cagri-gorunur', gorunen.size > 0);
+    });
+    d.querySelectorAll('.cagri-dugmeler, #ulasim, .bilgi, footer.alt').forEach((el) => izle.observe(el));
   }
 
   /* ——— Telefon menüsü: tam ekran iki aşamalı hizmet listesi ——— */
@@ -308,6 +314,18 @@
     const konu = f.querySelector('[data-alan="konu"]');
     const istek = new URLSearchParams(location.search).get('konu');
     if (istek && konu && [...konu.options].some((o) => o.value && o.value === istek)) konu.value = istek;
+    // Dil değişiminde sadece seçili hizmeti taşı. Ad ve not URL'ye girmez.
+    if (konu) {
+      const baglar = d.querySelectorAll('.dil a[hreflang]');
+      const dilBaglariniGuncelle = () => {
+        const secim = konu.value ? '?konu=' + encodeURIComponent(konu.value) : '';
+        const hedef = secim || location.hash === '#kesif' ? '#kesif' : '';
+        baglar.forEach((a) => { a.href = a.pathname + secim + hedef; });
+      };
+      dilBaglariniGuncelle();
+      konu.addEventListener('change', dilBaglariniGuncelle);
+      window.addEventListener('hashchange', dilBaglariniGuncelle);
+    }
     const deger = (ad) => {
       const alan = f.querySelector(`[data-alan="${ad}"]`);
       if (!alan?.value) return '';
