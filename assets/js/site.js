@@ -40,6 +40,7 @@
       clearTimeout(kapaTimer);
       acik = true;
       menu.hidden = false;
+      menu.scrollTop = 0;
       menu.inert = false;
       requestAnimationFrame(() => requestAnimationFrame(() => { if (acik) menu.classList.add('acik'); }));
       menuDug.setAttribute('aria-expanded', 'true');
@@ -177,7 +178,7 @@
     const sekmeler = [...v.querySelectorAll('[role="tab"]')];
     const paneller = sekmeler.map((s) => d.getElementById(s.getAttribute('aria-controls')));
     const duyuru = v.querySelector('[data-duyuru]');
-    const waBaglar = [...d.querySelectorAll('[data-wa-kalip]')];
+    const waBaglar = [...d.querySelectorAll('[data-wa-kalip]')].map(a => ({ a, genel: a.href }));
     const duraklat = v.querySelector('.pause');
     const n = paneller.length;
     paneller.forEach((p) => {
@@ -203,7 +204,9 @@
 
     function baglantilar() {
       const p = paneller[i], hizmetAd = p.querySelector('h2').textContent;
-      waBaglar.forEach((b) => { b.href = `${b.href.split('?')[0]}?text=${kodla(b.dataset.waKalip.replace('{ad}', hizmetAd))}`; });
+      waBaglar.forEach(({ a, genel }) => {
+        a.href = gorunur ? `${genel.split('?')[0]}?text=${kodla(a.dataset.waKalip.replace('{ad}', hizmetAd))}` : genel;
+      });
     }
 
     function hazirla(j) {
@@ -273,7 +276,11 @@
     d.addEventListener('visibilitychange', () => otoKur());
     if (menuDug) new MutationObserver(() => otoKur()).observe(menuDug, { attributeFilter: ['aria-expanded'] });
     if (IO) {
-      new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; otoKur(); }, { threshold: 0.35 }).observe(v);
+      new IntersectionObserver(([g]) => {
+        gorunur = g.isIntersecting && g.intersectionRatio >= 0.35;
+        baglantilar();
+        otoKur();
+      }, { threshold: 0.35 }).observe(v);
     } else otoKur();
     mqAz.addEventListener('change', () => {
       duraklat.hidden = az();
