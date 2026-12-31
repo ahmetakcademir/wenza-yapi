@@ -1,10 +1,12 @@
 # Venza Yapı
 
-> Venza Yapı, Adana Sarıçam’da yapı market ve mekanik tesisat hizmetleri sunar. Filli Boya ve hırdavat için mağazaya gelin, yerden ısıtma için ücretsiz keşif isteyin.
+> Adana Sarıçam’da yapı market ve mekanik tesisat: Filli Boya, hırdavat, yapı malzemesi, laminat parke, banyo ve yerden ısıtma için Venza Yapı’ya ulaşın.
 
 - Ana sayfa: [Venza Yapı](https://venzayapi.com/)
 - Google Haritalar'daki işletme adı: Venza Yapı & Mühendislik
 - Adres: Gültepe Mah. 909 Sk. No: 10 BE, 01250 Sarıçam / Adana, Türkiye
+- Artı Kodu ve koordinat: 393R+HV Sarıçam, Adana (37.053884, 35.3921818)
+- Otopark: Caddede ve mağaza otoparkında ücretsiz park; tekerlekli sandalyeye uygun park yeri
 - Hizmet bölgesi: Sarıçam, Çukurova, Seyhan ve Yüreğir (Adana)
 - Telefon ve WhatsApp: +90 506 062 11 79
 - Telefon (2. hat): +90 551 889 17 71
@@ -12,6 +14,19 @@
 - Çalışma saatleri: Pazartesi – Perşembe 08:00 – 19:00; Cuma 08:00 – 12:30 · 13:30 – 19:00; Cumartesi 08:00 – 19:00; Pazar Kapalı
 - Slogan: Sağlam yapılar, sağlam malzemelerle başlar
 - Mağazamızda sunulan markalardan bazıları: Viessmann, Daikin, Danfoss, Buderus, Vesbo, Kalde, Turkuaz, E.C.A., Filli Boya, AdaWall, Çamsan, Yıldız Entegre, Nur Yapı Kimyasalları, Weber, Kalekim, ABS
+- Ayrıntılı bilgi tabanı: [llms-full.txt](https://venzayapi.com/llms-full.txt)
+
+## Yapı Market Reyonları
+- Boya ve dış cephe: Filli Boya iç ve dış cephe boyaları, astar, fırça ve rulo. Rengi karteladan birlikte seçiyoruz.
+- Hırdavat ve el aletleri: El aletleri, elektrikli aletler, merdiven ve bağlantı malzemeleri.
+- İnşaat malzemesi ve yapı kimyasalları: Weber, Kalekim, Nur Yapı Kimyasalları ve ABS ürünleri: yapıştırıcı, derz, sıva ve alçı grubu.
+- Tesisat malzemeleri: Kalde, Vesbo ve Danfoss ürünleri: boru, ek parça ve vana.
+- Banyo ve vitrifiye: Lavabo, klozet, batarya, duş takımı, duşakabin ve banyo dolabı. Markalar arasında E.C.A. ve Turkuaz var.
+- Laminat parke: Çamsan ve Yıldız Entegre ürünleri. Numuneleri mağazada yan yana görebilirsiniz.
+- Seramik: Banyo, mutfak ve salon için duvar ve zemin seramikleri, karo ölçüsü ve derz rengi seçimi.
+- Duvar kâğıdı: AdaWall desenleri; deseni birlikte seçip duvar ölçünüze göre hesaplıyoruz.
+- Çelik kapı: Çelik kapı için ölçünüzü ya da mevcut kapınızın fotoğrafını getirin.
+- Isıtma ve iklimlendirme: Viessmann, Buderus ve Daikin cihazları için seçim ve keşif.
 
 ## Hizmet Grupları
 - [Tüm hizmetler](https://venzayapi.com/hizmetler/): Venza Yapı, Adana’da ısıtma, soğutma, havalandırma, yangın söndürme ve sıhhi tesisat sistemleri için proje ve uygulama hizmeti sunar. Sarıçam’daki ekibimizden ücretsiz keşif isteyebilirsiniz.
@@ -63,7 +78,20 @@
 - [Store](https://venzayapi.com/en/collections/): Our building store in Sarıçam sells Filli Boya paint, hardware, building materials, laminate flooring, tiles and bathroom fittings. We also paint interiors and exteriors.
 - Service area: Sarıçam, Çukurova, Seyhan, and Yüreğir (Adana)
 - Opening hours: Monday – Thursday 08:00 – 19:00; Friday 08:00 – 12:30 · 13:30 – 19:00; Saturday 08:00 – 19:00; Sunday Closed
+- Parking: Free street and on-site parking; wheelchair-accessible parking space
 - Selected brands available in our store: Viessmann, Daikin, Danfoss, Buderus, Vesbo, Kalde, Turkuaz, E.C.A., Filli Boya, AdaWall, Çamsan, Yıldız Entegre, Nur Yapı Kimyasalları, Weber, Kalekim, ABS
+
+### Building Store Departments
+- Paint and exterior coating: Filli Boya interior and exterior paints, primer, brushes and rollers. We choose the colour with you from the colour card.
+- Hardware and hand tools: Hand tools, power tools, ladders and fixings.
+- Building materials and chemicals: Weber, Kalekim, Nur Yapı Kimyasalları and ABS products: adhesives, grout, render and plaster.
+- Plumbing supplies: Kalde, Vesbo and Danfoss products: pipes, fittings and valves.
+- Bathroom and sanitaryware: Basins, toilets, taps, shower sets, shower enclosures and bathroom cabinets. Brands include E.C.A. and Turkuaz.
+- Laminate flooring: Çamsan and Yıldız Entegre products. You can compare the samples side by side in the store.
+- Tiles: Wall and floor tiles for bathrooms, kitchens and living rooms, with size and grout colour guidance.
+- Wallpaper: AdaWall patterns; we choose the pattern with you and calculate the amount for your wall.
+- Steel doors: For a steel door, bring your measurements or a photo of your current door.
+- Heating and cooling: Selection and site visits for Viessmann, Buderus and Daikin units.
 
 ### Service Groups
 - [Heating Systems](https://venzayapi.com/en/services/heating-systems/): The unit that makes heat and the line that delivers it are chosen together. Compare the services side by side to find the right match for your home or building.
